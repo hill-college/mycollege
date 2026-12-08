@@ -99,17 +99,18 @@ svg.lucide{width:1.15rem;height:1.15rem}
   <div class="areas" id="areas"></div>
   <p id="none" hidden>No links match. Try a shorter word.</p>
 </main>
-<footer class="wrap">Hill College staff homebase. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</footer>
+<footer class="wrap">Hill College Staff Homebase. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
 <script>
 /* ===== EDIT YOUR CONTENT HERE. Replace each "#" with a real web address. ===== */
-const QUICK = [["Email","#","mail"],["Calendar","#","calendar"],["Timetable","#","clock"],["Mark the roll","#","check-square"],["IT help desk","#","life-buoy"]];
+  // ICONS: https://fontawesome.com/search
+const QUICK = [["Email","https://mail.zoho.com.au/","mail"],["Calendar","https://calendar.hillcollege.org/","calendar"],["Connect","https://connect.zoho.com.au/portal/hcedu/myfeed","message"],["Time","https://my.hillcollege.org/timer.html","stopwatch"],["IT Support","https://hcedu.atlassian.net/servicedesk/customer/portals","life-buoy"]];
 const AREAS = {
-  "Admin and facilities": [["Room bookings","#","door-open"],["Forms","#","file-text"],["Excursion requests","#","bus"],["Maintenance","#","wrench"],["Report a hazard","#","alert-triangle"],["Emergencies","#","siren"]],
-  "HR": [["Apply for leave","#","plane"],["Payslips","#","wallet"],["Staff handbook","#","book-open"]],
-  "Teaching and wellbeing": [["Learning system","#","graduation-cap"],["Curriculum","#","library"],["Reporting","#","clipboard-list"],["Pastoral care notes","#","heart"],["Child safety policy","#","shield"]],
-  "IT": [["Log a ticket","#","ticket"],["Password reset","#","key-round"]]
+  "ADMIN": [["Klaviyo","https://www.klaviyo.com/login","envelope"],["Fillout","https://build.fillout.com/home/forms","file-contract"],["Cognitoforms","https://www.cognitoforms.com/login","file-contract"],["AWS Connect","https://hc-edu.my.connect.aws/home","phone"],["Square","https://app.squareup.com/login","credit-card"],["Dropbox","http://dropbox.com/login","dropbox"]],
+  "HR": [["Zoho Books","https://books.zoho.com.au/app/7004701402#/home/dashboard?dashboard_id=defaultdashboard","plane"],["Connecteam","https://app.connecteam.com/#/login","user-clock"],["OSH Report","https://www.cognitoforms.com/HILLCOLLEGE1/OSHReportForm","helmet-safety"]],
+  "SAFETY": [["Issue Report","https://www.cognitoforms.com/HILLCOLLEGE1/IssueReport","school-circle-exclamation"],["Child Safety Report","https://www.cognitoforms.com/HILLCOLLEGE1/ChildSafetyAndWellbeingReport","person-circle-exclamation"],["WWCC Screening","https://www.cognitoforms.com/HILLCOLLEGE1/WWCCEmployeeScreening","id-card-clip"]],
+  "IT & SERVICES": [["Device Speed Test","https://hillcollege.speedtestcustom.com/","gauge-high"],["Better Stack","https://uptime.betterstack.com/team/137281/monitors","computer"],["Clarity","https://clarity.microsoft.com/projects","arrow-pointer"]]
 };
 // News: [headline, web address, picture address]. Leave the picture "" for a placeholder.
 const NEWS = [
