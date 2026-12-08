@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hill College Staff Homebase</title>
+<title>HC Staff Base</title>
+<link rel="icon" type="image/png" href="https://my.hillcollege.org/images/crest.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-sans@5.2.5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-sans@5.2.5/600.css">
 <style>
@@ -44,13 +45,35 @@ main input{font:inherit;padding:.35rem .7rem;border:1px solid var(--line);border
 @media (max-width:42rem){.areas{grid-template-columns:1fr}}
 .area .btn{margin-bottom:.35rem;font-size:.82rem}
 footer{color:var(--soft);font-size:.75rem;padding:.6rem 0}
+/* larger buttons */
+.btn{padding:.55rem .75rem}
+.area .btn{font-size:.9rem}
+svg.lucide{width:1.15rem;height:1.15rem}
+/* highlighted quick links */
+.quick .btn{padding:.85rem;font-size:1.05rem;background:var(--gold);border-color:var(--gold);color:var(--navy);box-shadow:0 3px 8px #1f243733}
+.quick .btn svg.lucide{color:var(--navy);width:1.35rem;height:1.35rem}
+.quick .btn:hover{background:#d0852d;border-color:var(--navy)}
+/* name pencil */
+.hello{display:flex;align-items:center;gap:.5rem}
+#rename{border:0;background:none;box-shadow:none;padding:.3rem;font-size:1rem}
+.controls svg.lucide{width:1rem;height:1rem}
+/* half-size pencil */
+#rename svg.lucide{width:.575rem;height:.575rem}
+/* four columns of staff links */
+.areas{grid-template-columns:repeat(4,1fr)}
+@media (max-width:60rem){.areas{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:36rem){.areas{grid-template-columns:1fr}}
+/* white on gold */
+.quick .btn{color:#fff;font-size:1.2rem}
+.quick .btn svg.lucide{color:#fff}
+.quick .btn:hover{background:#9e601a}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap hero">
     <div class="logo"><img src="https://my.hillcollege.org/images/logo/edu/light.png" alt="Hill College"></div>
-    <div class="hello"><h1 id="greeting">Welcome</h1><button id="rename" type="button">Change name</button></div>
+    <div class="hello"><h1 id="greeting">Welcome</h1><button id="rename" type="button" aria-label="Change name" title="Change name"><i data-lucide="pencil"></i></button></div>
     <iframe class="status" src="https://status.hillcollege.org/badge?theme=dark" title="Hill College system status" width="250" height="30" frameborder="0" scrolling="no"></iframe>
     <div class="mini"><strong id="time"></strong><span id="date"></span></div>
     <div class="mini" aria-live="polite"><strong id="temp">…</strong>Albany WA</div>
@@ -83,12 +106,10 @@ footer{color:var(--soft);font-size:.75rem;padding:.6rem 0}
 /* ===== EDIT YOUR CONTENT HERE. Replace each "#" with a real web address. ===== */
 const QUICK = [["Email","#","mail"],["Calendar","#","calendar"],["Timetable","#","clock"],["Mark the roll","#","check-square"],["IT help desk","#","life-buoy"]];
 const AREAS = {
-  "Admin": [["Room bookings","#","door-open"],["Forms","#","file-text"],["Excursion requests","#","bus"]],
+  "Admin and facilities": [["Room bookings","#","door-open"],["Forms","#","file-text"],["Excursion requests","#","bus"],["Maintenance","#","wrench"],["Report a hazard","#","alert-triangle"],["Emergencies","#","siren"]],
   "HR": [["Apply for leave","#","plane"],["Payslips","#","wallet"],["Staff handbook","#","book-open"]],
-  "Teaching and learning": [["Learning system","#","graduation-cap"],["Curriculum","#","library"],["Reporting","#","clipboard-list"]],
-  "Student wellbeing": [["Pastoral care notes","#","heart"],["Child safety policy","#","shield"]],
-  "IT": [["Log a ticket","#","ticket"],["Password reset","#","key-round"]],
-  "Facilities and safety": [["Maintenance","#","wrench"],["Report a hazard","#","alert-triangle"],["Emergencies","#","siren"]]
+  "Teaching and wellbeing": [["Learning system","#","graduation-cap"],["Curriculum","#","library"],["Reporting","#","clipboard-list"],["Pastoral care notes","#","heart"],["Child safety policy","#","shield"]],
+  "IT": [["Log a ticket","#","ticket"],["Password reset","#","key-round"]]
 };
 // News: [headline, web address, picture address]. Leave the picture "" for a placeholder.
 const NEWS = [
