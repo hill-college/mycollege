@@ -148,7 +148,7 @@ function show(i){
   thumbs.forEach((b,n) => b.setAttribute("aria-current", n===current));
 }
 function setPlaying(on){
-  clearInterval(timer); timer = on ? setInterval(() => show(current+1), 6000) : null;
+  clearInterval(timer); timer = on ? setInterval(() => show(current+1), 8000) : null;
   $("play").innerHTML = `<i data-lucide="${on ? "pause" : "play"}"></i>`;
   $("play").setAttribute("aria-label", on ? "Pause slideshow" : "Play slideshow");
   window.lucide?.createIcons();
